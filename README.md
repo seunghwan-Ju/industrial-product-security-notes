@@ -13,6 +13,12 @@ GitHub Pages 기본 Jekyll 환경을 사용하는 산업 제품보안 기술 분
 layout: post
 title: "한국어 분석 제목"
 english_title: "English title"
+source_document:
+  title: "NIST IR 8536 — Supply Chain Traceability Principles: A Manufacturing Meta-Framework"
+  title_ko: "제조 공급망 추적성 원칙: 제조 메타프레임워크"
+  publisher: "NIST"
+  published_date: "2026-09-09"
+  url: "https://doi.org/10.6028/NIST.IR.8536"
 date: 2027-01-01 09:00:00 +0900
 issue: "01"
 description: "한국어 핵심 분석 요약"
@@ -21,6 +27,8 @@ abstract_en: >-
 tags: [SBOM, NIST, Implementation]
 ---
 ```
+
+`source_document`는 분석 대상 문헌의 공식 제목(`title`), 한국어 제목(`title_ko`), 발행기관(`publisher`), 발행일(`published_date`, `YYYY-MM-DD` 형식), 원문 URL(`url`)을 관리합니다. 위 문헌 정보는 예시이므로 각 글의 실제 원문 기준으로 작성합니다. 문헌 공식 제목을 입력하면 게시물의 제목과 영문 제목 아래에 문헌 정보 블록이 표시되며, `source_document`를 생략하면 표시되지 않습니다.
 
 날짜는 실제 발행일로 교체합니다. 미래 날짜의 글은 기본 설정상 표시되지 않습니다. 본문은 Markdown으로 작성하며 공식 자료의 제목, 발행기관, 버전 및 발행일, URL을 기록합니다. 권고문의 내용과 작성자의 해석 및 독립적인 구현 예제를 구분합니다.
 

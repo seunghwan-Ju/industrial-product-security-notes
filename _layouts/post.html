@@ -6,6 +6,20 @@ layout: default
     <p class="article-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>{% if page.issue %}<span>Issue {{ page.issue }}</span>{% endif %}</p>
     <h1>{{ page.title }}</h1>
     {% if page.english_title %}<p class="english-title" lang="en">{{ page.english_title }}</p>{% endif %}
+    {% assign document = page.source_document %}
+    {% if document and document.title %}
+    <aside class="source-document" aria-label="분석 대상 문헌">
+      <p class="source-document-label">분석 대상 문헌</p>
+      <p class="source-document-title">{{ document.title | escape }}</p>
+      {% if document.title_ko %}<p class="source-document-title-ko">{{ document.title_ko | escape }}</p>{% endif %}
+      {% if document.publisher or document.published_date or document.url %}
+      <p class="source-document-meta">
+        {% if document.publisher %}<span>발행기관: {{ document.publisher | escape }}{% if document.published_date %} · {% endif %}{% if document.published_date %}<time datetime="{{ document.published_date | escape }}">{{ document.published_date | date: '%Y년 %-m월 %-d일' }}</time>{% endif %}</span>{% elsif document.published_date %}<span>발행일: <time datetime="{{ document.published_date | escape }}">{{ document.published_date | date: '%Y년 %-m월 %-d일' }}</time></span>{% endif %}
+        {% if document.url %}<a href="{{ document.url | escape }}">원문 보기</a>{% endif %}
+      </p>
+      {% endif %}
+    </aside>
+    {% endif %}
     {% if page.description %}<p class="article-dek">{{ page.description }}</p>{% endif %}
     <p class="byline">{{ site.author.name }}</p>
     {% if page.tags and page.tags.size > 0 %}
