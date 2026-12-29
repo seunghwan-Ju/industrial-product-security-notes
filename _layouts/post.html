@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<article class="article">
+  <header class="article-header">
+    <p class="article-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>{% if page.issue %}<span>Issue {{ page.issue }}</span>{% endif %}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.english_title %}<p class="english-title" lang="en">{{ page.english_title }}</p>{% endif %}
+    {% if page.description %}<p class="article-dek">{{ page.description }}</p>{% endif %}
+    <p class="byline">{{ site.author.name }}</p>
+    {% if page.tags and page.tags.size > 0 %}
+    <ul class="tags" aria-label="주제">{% for tag in page.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>
+    {% endif %}
+  </header>
+  {% if page.abstract_en %}
+  <aside class="abstract" lang="en" aria-label="English abstract">
+    <h2>Abstract</h2>
+    {{ page.abstract_en | markdownify }}
+  </aside>
+  {% endif %}
+  <div class="prose">
+    {{ content }}
+  </div>
+  <nav class="article-end" aria-label="글 탐색"><a href="{{ '/' | relative_url }}#notes">모든 분석 노트 보기</a></nav>
+</article>

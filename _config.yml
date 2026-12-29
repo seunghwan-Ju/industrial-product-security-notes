@@ -1,0 +1,21 @@
+title: Industrial Product Security Notes
+tagline: From Guidance to Implementation
+description: "공개된 산업 제품보안 권고문을 제조사의 관리체계와 실무에 적용하는 기술 분석 노트."
+author:
+  name: Seunghwan Ju, Ph.D.
+lang: ko-KR
+timezone: Asia/Seoul
+baseurl: /industrial-product-security-notes
+markdown: kramdown
+permalink: /notes/:year/:month/:day/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

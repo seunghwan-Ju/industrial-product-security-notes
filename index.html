@@ -1,0 +1,34 @@
+---
+layout: default
+title: 분석 노트
+---
+<section class="hero" aria-labelledby="hero-title">
+  <p class="eyebrow" lang="en">{{ site.tagline }}</p>
+  <h1 id="hero-title">{{ site.title }}</h1>
+  <p class="hero-description">산업 제품보안의 규제, 표준 및 공개 권고문을 분석하고 제조사의 관리체계, 실행 절차, 객관적 증빙으로 연결합니다.</p>
+  <p class="byline">{{ site.author.name }}</p>
+</section>
+<section class="notes" id="notes" aria-labelledby="notes-title">
+  <div class="section-heading">
+    <h2 id="notes-title">분석 노트</h2>
+    <span>최신 발행순</span>
+  </div>
+  {% for post in site.posts %}
+  <article class="note-item">
+    <div class="note-meta">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+      {% if post.issue %}<span>Issue {{ post.issue }}</span>{% endif %}
+    </div>
+    <div class="note-body">
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      {% if post.english_title %}<p class="english-title" lang="en">{{ post.english_title }}</p>{% endif %}
+      <p class="note-summary">{{ post.description | default: post.excerpt | strip_html | truncate: 240 }}</p>
+      {% if post.tags and post.tags.size > 0 %}
+      <ul class="tags" aria-label="주제">{% for tag in post.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+  </article>
+  {% else %}
+  <p class="empty-state">아직 발행된 분석 노트가 없습니다.</p>
+  {% endfor %}
+</section>
