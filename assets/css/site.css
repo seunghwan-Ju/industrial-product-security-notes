@@ -43,7 +43,7 @@ h1, h2, h3, h4 { line-height: 1.35; letter-spacing: -.035em; font-weight: 700; }
 .note-body h3 { margin: 0 0 .4rem; font-size: clamp(1.15rem, 2.8vw, 1.5rem); }
 .note-body h3 a { color: var(--ink); text-decoration: none; }
 .note-body h3 a:hover { color: var(--accent); text-decoration: underline; }
-.english-title { font-size: .97rem; color: var(--muted); margin: .3rem 0 .7rem; line-height: 1.55; }
+.english-title, .subtitle { font-size: .97rem; color: var(--muted); margin: .3rem 0 .7rem; line-height: 1.55; }
 .note-summary { color: var(--muted); margin: .65rem 0; }
 .tags { display: flex; flex-wrap: wrap; gap: .5rem .7rem; padding: 0; margin: .8rem 0 0; list-style: none; }
 .tags li { font-size: .78rem; line-height: 1.4; border: 1px solid var(--line); color: var(--muted); padding: .2rem .55rem; border-radius: 4px; }
@@ -52,7 +52,7 @@ h1, h2, h3, h4 { line-height: 1.35; letter-spacing: -.035em; font-weight: 700; }
 .article-header { border-bottom: 2px solid var(--ink); padding-bottom: 1.5rem; margin-bottom: 2rem; }
 .article-meta { display: flex; flex-wrap: wrap; gap: .8rem; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; margin: 0 0 .8rem; }
 .article-header h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); margin: 0 0 .65rem; }
-.article-header .english-title { font-size: 1.15rem; }
+.article-header .english-title, .article-header .subtitle { font-size: 1.15rem; }
 .source-document { background: var(--wash); border: 1px solid var(--line); border-radius: 5px; padding: .95rem 1.1rem; margin: 1.2rem 0; }
 .source-document-label { color: var(--accent); font-size: .82rem; font-weight: 700; margin: 0 0 .45rem; line-height: 1.5; }
 .source-document-title { font-size: 1.02rem; font-weight: 650; line-height: 1.55; margin: 0; }

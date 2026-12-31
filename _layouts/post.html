@@ -5,7 +5,7 @@ layout: default
   <header class="article-header">
     <p class="article-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>{% if page.issue %}<span>Issue {{ page.issue }}</span>{% endif %}</p>
     <h1>{{ page.title }}</h1>
-    {% if page.english_title %}<p class="english-title" lang="en">{{ page.english_title }}</p>{% endif %}
+    {% if page.subtitle %}<p class="subtitle">{{ page.subtitle | escape }}</p>{% elsif page.english_title %}<p class="english-title" lang="en">{{ page.english_title }}</p>{% endif %}
     {% assign document = page.source_document %}
     {% if document and document.title %}
     <aside class="source-document" aria-label="분석 대상 문헌">
